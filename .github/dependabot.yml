@@ -8,6 +8,10 @@ updates:
     groups:
       dotnet:
         patterns: ['*']
+    # Major versions (such as .NET 11 packages) are upgraded by hand.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
