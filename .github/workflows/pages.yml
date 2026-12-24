@@ -16,12 +16,13 @@ concurrency:
 
 jobs:
   build:
+    name: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # The build can read the code but cannot publish anything.
     permissions:
       contents: read
-      pages: read
+      pages: read # reads the site address
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -58,12 +59,15 @@ jobs:
           path: publish/wwwroot
 
   deploy:
+    name: deploy
     needs: build
+    # Only main can publish, even when the workflow is started by hand.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      pages: write
-      id-token: write
+      pages: write # publishes the site
+      id-token: write # proves to Pages that this workflow built it
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

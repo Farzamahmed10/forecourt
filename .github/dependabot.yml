@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week, so a hijacked release is usually caught before it gets here.
+    cooldown:
+      default-days: 7
     groups:
       dotnet:
         patterns: ['*']
@@ -16,3 +19,6 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week, so a hijacked release is usually caught before it gets here.
+    cooldown:
+      default-days: 7

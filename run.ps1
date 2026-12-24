@@ -10,7 +10,7 @@ $mode = if ($Detach) { '-d' } else { '--init' }
 
 docker run --rm $mode --name forecourt `
     -p 127.0.0.1:5100:5100 `
-    -e ASPNETCORE_ENVIRONMENT=Development `
+    -e ASPNETCORE_ENVIRONMENT=Production `
     -v "${Root}:/repo:ro" `
     -v forecourt-nuget:/root/.nuget/packages `
     $Image bash -c "$(Get-CopySourceCommand) && dotnet run --project QueueSimulator.Api -c Release --no-launch-profile -- --urls http://0.0.0.0:5100"

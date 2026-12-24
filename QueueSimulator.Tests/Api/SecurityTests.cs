@@ -21,6 +21,17 @@ public sealed class SecurityTests
   Assert.Contains("default-src 'none'",policy);Assert.Contains("script-src 'self' 'wasm-unsafe-eval'",policy);Assert.DoesNotContain("http",policy);
   Assert.DoesNotMatch("(src|href)=\"(https?:)?//",html);
  }
+ [Fact]public async Task RequestsForAnotherSiteNameAreRefused()
+ {
+  using var factory=new WebApplicationFactory<Program>();using var request=new HttpRequestMessage(HttpMethod.Get,"/api/options");request.Headers.Host="evil.example";
+  using var response=await factory.CreateClient().SendAsync(request);Assert.Equal(HttpStatusCode.BadRequest,response.StatusCode);
+ }
+ [Fact]public void TheAppNeverStartsInDeveloperMode()
+ {
+  var root=new DirectoryInfo(AppContext.BaseDirectory);while(!File.Exists(Path.Combine(root!.FullName,"QueueSimulator.sln")))root=root.Parent;
+  foreach(var file in new[]{Path.Combine("QueueSimulator.Api","Properties","launchSettings.json"),"run.ps1"})
+   Assert.DoesNotContain("Development",File.ReadAllText(Path.Combine(root.FullName,file)));
+ }
  [Fact]public async Task TooManyRequestsAreRefused()
  {
   using var factory=new WebApplicationFactory<Program>();var http=factory.CreateClient();

@@ -4,3 +4,11 @@
 *.user
 publish/
 .claude/
+
+# Secrets never belong in the repository
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+secrets.json

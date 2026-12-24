@@ -7,6 +7,9 @@ using QueueSimulator.Core.Simulation;
 // Starts the web server (pages + API) on http://localhost:5100.
 var builder = WebApplication.CreateBuilder(args);
 
+// "dotnet run" uses Production, so errors never show internal details. This lets it still find the web pages.
+builder.WebHost.UseStaticWebAssets();
+
 // Send enums as text ("MM1", "Poisson") instead of numbers.
 builder.Services.ConfigureHttpJsonOptions(options =>
 {

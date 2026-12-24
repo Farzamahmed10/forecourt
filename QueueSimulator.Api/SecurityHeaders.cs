@@ -13,6 +13,8 @@ public static class SecurityHeaders
             headers.ContentSecurityPolicy = "frame-ancestors 'none'";
             headers["Referrer-Policy"] = "no-referrer";
             headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+            headers["Cross-Origin-Opener-Policy"] = "same-origin";
+            headers["Cross-Origin-Resource-Policy"] = "same-origin";
             await next();
         });
     }
