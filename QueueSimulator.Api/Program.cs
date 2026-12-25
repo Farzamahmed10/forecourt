@@ -5,7 +5,18 @@ using QueueSimulator.Core;
 using QueueSimulator.Core.Simulation;
 
 // Starts the web server (pages + API) on http://localhost:5100.
-var builder = WebApplication.CreateBuilder(args);
+// The Windows .exe (publish profile "Windows") instead uses any free port and opens the browser itself.
+bool isWindowsApp = AppContext.TryGetSwitch("Forecourt.WindowsApp", out bool enabled) && enabled;
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = isWindowsApp ? AppContext.BaseDirectory : null
+});
+if (isWindowsApp)
+{
+    builder.WebHost.UseUrls("http://127.0.0.1:0");
+    builder.Logging.ClearProviders();
+}
 
 // "dotnet run" uses Production, so errors never show internal details. This lets it still find the web pages.
 builder.WebHost.UseStaticWebAssets();
@@ -60,6 +71,10 @@ app.MapQueueEndpoints();
 // Any other address shows the app (the page router handles it).
 app.MapFallbackToFile("index.html");
 
+if (isWindowsApp)
+{
+    app.Lifetime.ApplicationStarted.Register(() => WindowsApp.OpenBrowser(app.Urls.First()));
+}
 app.Run();
 
 // Lets the tests start the app.

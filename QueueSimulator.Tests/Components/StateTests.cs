@@ -40,10 +40,6 @@ public class StateTests
  {
   using var state=State(new());await state.InputsChanged();await state.Calculate();state.Draft.Arrival.Mean=new(20);await state.InputsChanged();Assert.True(state.Stale);Assert.Equal(10,state.CalculationConfiguration!.Arrival.Mean!.Value);
  }
- [Fact]public async Task CalculationReturnsToOverview()
- {
-  using var state=State(new());await state.InputsChanged();state.Tab="Working";await state.Calculate();Assert.NotNull(state.Calculation);Assert.Equal("Overview",state.Tab);
- }
  [Fact]public async Task SwitchingToMm1ReplacesGeneralWithExponential()
  {
   using var state=State(new());state.Draft.Model=QueueModel.GG1;state.Draft.Arrival.Distribution=DistributionKind.Uniform;state.Draft.Service.Distribution=DistributionKind.Uniform;

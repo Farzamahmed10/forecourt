@@ -6,10 +6,10 @@ A queue calculator and simulator for single-server and multi-server systems, bui
 
 ## Features
 
-- **Calculator:** waiting time, time in system, queue length and utilization for M/M/c, M/G/c and G/G/c, with the working steps.
+- **Calculator:** waiting time, time in system, queue length and utilization for M/M/c, M/G/c and G/G/c.
 - **Simulator:** a customer-by-customer simulation, with or without preemptive priority.
 - **Charts:** a Gantt chart, plus graphs of waiting time, inter-arrival time, turnaround time and queue length.
-- **Clear working:** every random number, the formulas used and the Poisson lookup table are shown.
+- **Simple screens:** the pages show inputs and results only. The methods are listed below and in `QueueSimulator.Core`.
 - **Export:** results download as CSV.
 
 Every arrival and service input is a mean time or the distribution's own parameters. Rates are never entered.
@@ -25,6 +25,14 @@ dotnet run --project QueueSimulator.Api -c Release
 Open http://localhost:5100. Press Ctrl+C to stop.
 
 With Docker Desktop on Windows, use `.\run.ps1` instead.
+
+## Make the Windows app
+
+```bash
+dotnet publish QueueSimulator.Api -c Release -p:PublishProfile=Windows
+```
+
+This creates `publish/windows/forecourt.exe`, one file that needs nothing installed (64-bit Windows). Double-click it and the app opens in your browser. Close the black window to stop it.
 
 ## Run the tests
 
@@ -44,7 +52,7 @@ dotnet test QueueSimulator.sln
 
 Here λ = 1 / mean inter-arrival time, μ = 1 / mean service time, a = λ/μ and ρ = λ/(cμ). Then Wq = Lq/λ and W = Wq + 1/μ. Results exist only when ρ < 1.
 
-The simulator reads inter-arrival times from a Poisson lookup table and generates exponential service times with X = −mean · ln(R). Uniform, Normal and Gamma times are also available. The Formulas page lists every formula.
+The simulator reads inter-arrival times from a Poisson lookup table and generates exponential service times with X = −mean · ln(R). Uniform, Normal and Gamma times are also available.
 
 ## Project structure
 

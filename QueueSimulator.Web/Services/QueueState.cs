@@ -16,7 +16,6 @@ public sealed class QueueState(QueueApiClient api) : IDisposable
  public bool Calculating {get;private set;}
  public bool Resolving {get;private set;}
  public string? Error {get;private set;}
- public string Tab {get;set;}="Overview";
  public event Action? Changed;
  private int version;
  private CancellationTokenSource? resolveCancel;
@@ -38,7 +37,7 @@ public sealed class QueueState(QueueApiClient api) : IDisposable
   if(Calculating)return;
   var current=version;Error=null;Calculating=true;Changed?.Invoke();
   var request=QueueApiClient.Copy(Draft);
-  try{var value=await api.Calculate(request,CancellationToken.None);if(current==version){Calculation=value;CalculationConfiguration=request;Stale=false;Tab="Overview";}}
+  try{var value=await api.Calculate(request,CancellationToken.None);if(current==version){Calculation=value;CalculationConfiguration=request;Stale=false;}}
   catch(HttpRequestException e){Error=e.Message;}
   finally{Calculating=false;Changed?.Invoke();}
  }
