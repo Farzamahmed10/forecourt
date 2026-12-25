@@ -44,7 +44,6 @@
   <div class="results-head">
    <div><h2>Results @if(ShowResults&&State.Calculation is {} shown){<span class="model-tag">@Name(shown.Resolution.Model,shown.Resolution.Servers)</span>}</h2></div>
    <div class="results-tools">
-    @if(ShowResults){<div class="tabs" role="tablist" aria-label="Result views">@foreach(var tab in new[]{"Overview","Working"}){<button role="tab" aria-selected="@((State.Tab==tab)?"true":"false")" class="@(State.Tab==tab?"selected":"")" @onclick="()=>State.Tab=tab">@tab</button>}</div>}
     <UnitSwitcher Value="State.DisplayUnit" ValueChanged="State.SetDisplayUnit" Label="Units" />
    </div>
   </div>
@@ -60,14 +59,7 @@
   else if(State.Calculation is {} c)
   {
    <div class="@(Busy?"dim":"")">
-    @if(State.Tab=="Overview")
-    {
-     <div class="overview">
-
-      <ResultsPanel Calculation="c" Unit="State.DisplayUnit" />
-     </div>
-    }
-    else{<div class="working-view"><DerivedParametersPanel Resolution="c.Resolution" /><h3>Steps</h3><ol class="working">@foreach(var step in c.Steps){<li>@step</li>}</ol><h3>Assumptions</h3><ul class="plain">@foreach(var item in c.Assumptions){<li>@item</li>}</ul></div>}
+    <ResultsPanel Calculation="c" Unit="State.DisplayUnit" />
     <div class="exports"><button class="link" @onclick="()=>Export.Summary(State)">Download CSV</button></div>
    </div>
   }

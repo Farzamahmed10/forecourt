@@ -15,7 +15,7 @@
  @switch(Process.Distribution)
  {
   case DistributionKind.Poisson:
-   <label class="field"><span class="label">Mean inter-arrival time λ</span><input type="number" min="0" step="any" @bind="Process.Mean" @bind:event="oninput" @bind:after="Changed" /><FieldHelp Text="@InputHelp.PoissonMean" /></label>
+   <label class="field"><span class="label">Mean inter-arrival time λ</span><input type="number" min="0" step="any" @bind="Process.Mean" @bind:event="oninput" @bind:after="Changed" /><FieldHelp Text="@InputHelp.MeanInterArrival" /></label>
    break;
   case DistributionKind.Uniform:
    <div class="field-grid two"><label class="field"><span class="label">a (min)</span><input type="number" min="0" step="any" @bind="Process.Minimum" @bind:event="oninput" @bind:after="Changed" /><FieldHelp Text="@InputHelp.Minimum" /></label><label class="field"><span class="label">b (max)</span><input type="number" min="0" step="any" @bind="Process.Maximum" @bind:event="oninput" @bind:after="Changed" /><FieldHelp Text="@InputHelp.Maximum" /></label></div>
@@ -32,7 +32,6 @@
  }
  @if(AverageTime is double avg&&avg>0){<p class="hint rate-hint">Mean @N(avg) @Plural(avg)</p>}
  @if(GammaNote is string note){<p class="hint gamma-note">@note</p>}
- <p class="equation small">@Formula</p>
 </section>
 @code{
  [Parameter,EditorRequired]public SimulationProcessDto Process{get;set;}=new();
@@ -68,6 +67,5 @@
   DistributionKind.Exponential=>"Exponential (M)",
   _=>d.ToString()
  };
- private string Formula=>SimFormulas.Symbolic(Process.Distribution);
  private async Task DistributionChanged(ChangeEventArgs e){Process.Distribution=Enum.Parse<DistributionKind>(e.Value!.ToString()!);await Changed();}
 }

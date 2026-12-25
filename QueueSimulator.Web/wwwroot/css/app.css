@@ -77,7 +77,6 @@ li{margin-bottom:3px}
 .results-tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .model-tag{font-size:13px;font-weight:650;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 9px;font-variant-numeric:tabular-nums}
 .dim{opacity:.55;transition:opacity .15s}
-.overview{display:flex;flex-direction:column;gap:16px}
 
 /* ---------- Queue picture ---------- */
 .diagram{margin:0;background:linear-gradient(180deg,#f7f9fd,#eef3fb);border:1px solid #e1e8f4;border-radius:12px;padding:10px 14px}
@@ -109,7 +108,7 @@ input[type=number]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 
 .conversions{display:block;font-size:12.5px;color:var(--muted);margin-top:5px;font-style:normal;font-variant-numeric:tabular-nums}
 .hint{font-size:13px;color:var(--muted);margin:6px 0 0}
 
-/* ---------- Small segmented control, units, tabs ---------- */
+/* ---------- Small segmented control, units ---------- */
 .segmented{display:flex;background:#eef1f5;border-radius:9px;padding:3px;gap:2px}
 .segmented button{flex:1;border:0;background:transparent;border-radius:7px;padding:6px 10px;font-size:14px;color:var(--muted);white-space:nowrap}
 .segmented button.selected{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(20,30,50,.14)}
@@ -121,9 +120,6 @@ input[type=number]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 
 .unit-switcher button:first-of-type{border-radius:8px 0 0 8px;margin-left:0}
 .unit-switcher button:last-of-type{border-radius:0 8px 8px 0}
 .unit-switcher button.selected{background:var(--accent);color:#fff;font-weight:600}
-.tabs{display:flex;background:#eef1f5;border-radius:9px;padding:3px;gap:2px}
-.tabs button{border:0;background:none;border-radius:7px;padding:5px 12px;color:var(--muted);font-size:13.5px}
-.tabs button.selected{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(20,30,50,.14)}
 
 /* ---------- Results ---------- */
 .summary{background:var(--accent-soft);color:#2a3a57;border-radius:11px;padding:12px 15px;font-size:14.5px;margin:0 0 14px;line-height:1.6}
@@ -146,8 +142,6 @@ input[type=number]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 
 .message ul{margin:0}
 .message.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
 .message.error{background:var(--err-bg);border-color:var(--err-line);color:var(--err)}
-.working-view{max-width:820px}
-.working li{font-family:ui-monospace,Consolas,monospace;font-size:13px}
 .plain{color:var(--muted);font-size:14px}
 .exports{display:flex;gap:18px;justify-content:flex-end;border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
 .link{border:0;background:none;padding:0;color:var(--accent);font-size:13.5px;font-weight:500}
@@ -161,9 +155,6 @@ details.more>summary::before{content:"";width:6px;height:6px;border-right:1.6px 
 details.more[open]>summary::before{transform:rotate(45deg)}
 details.more[open]>summary{margin-bottom:10px}
 .resolved-summary>span{display:inline-block;margin:0 14px 0 0;color:var(--muted);font-size:13px}
-.derived summary{font-weight:600;font-size:14px;margin-bottom:8px}
-.derived h4{margin:12px 0 6px;font-size:14px}
-.tag{font-size:11.5px;color:var(--muted);background:#eef1f5;border-radius:5px;padding:1px 6px}
 
 /* ---------- Tables ---------- */
 .table-scroll{overflow-x:auto;max-width:100%}
@@ -175,23 +166,18 @@ th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 td{font-variant-numeric:tabular-nums}
 .unit-table td,.unit-table thead th:not(:first-child){text-align:right;white-space:nowrap}
 th.current,td.current{background:var(--accent-soft)}
-.formula{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:nowrap}
 
-/* ---------- Random numbers page ---------- */
 .calc{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start}
 .setup .process{margin-bottom:20px}
 .calc .results{position:sticky;top:20px}
 .field-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.equation{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#f6f8fb;border-radius:9px;padding:10px 12px;margin:0 0 14px;color:var(--text);display:flex;flex-wrap:wrap;gap:6px 20px}
-.equation.small{margin:4px 0 0;font-size:13.5px}
 table.numbers td,table.numbers th{white-space:nowrap}
 .num{text-align:right}
-.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
 .muted{color:var(--muted)}
 td.strong{font-weight:650;color:var(--accent)}
 table.numbers tbody tr:nth-child(even)>*{background:#fafbfd}
 
-/* ---------- Formulas page ---------- */
+/* ---------- Cards ---------- */
 .card{padding:22px 24px;margin-bottom:20px}
 .card-head{margin-bottom:12px}
 .card-body>p:last-child{margin-bottom:0}
@@ -201,10 +187,6 @@ table.numbers tbody tr:nth-child(even)>*{background:#fafbfd}
 #blazor-error-ui{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--err-bg);color:var(--err);border-top:1px solid var(--err-line);padding:10px 16px;z-index:10}
 #blazor-error-ui a{margin-left:8px}
 
-@media(max-width:1000px){
- .overview{grid-template-columns:1fr}
-
-}
 @media(max-width:860px){
  .inputs-row,.calc{grid-template-columns:minmax(0,1fr)}
  .calc .results{position:static}
@@ -265,7 +247,7 @@ table.numbers tbody tr:nth-child(even)>*{background:#fafbfd}
 .segmented.small-block{margin-bottom:12px}
 .segmented button:disabled{opacity:.4;cursor:not-allowed}
 .metrics.cols-8{grid-template-columns:repeat(4,minmax(0,1fr))}
-.util-table td,.poisson-table td{white-space:nowrap}
+.util-table td{white-space:nowrap}
 .results-tools .button{min-height:38px;padding:7px 18px;border-radius:9px;border:0;font-weight:600}
 .button.primary{background:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(47,99,197,.3)}
 .button.primary:hover{background:var(--accent-hover)}
@@ -434,10 +416,10 @@ input[type=number]:focus,input[type=text]:focus,select:focus{border-color:var(--
 .field-help{font-size:12.5px;line-height:1.5;color:var(--muted);margin:6px 0 0;font-weight:400;text-transform:none;letter-spacing:0}
 .field-grid .field-help{margin-bottom:0}
 
-/* Segmented controls and tabs: outlined pills. */
-.segmented,.tabs{background:var(--dew);border-radius:20px;padding:3px}
-.segmented button,.tabs button{border-radius:17px;color:var(--muted);border:1.5px solid transparent}
-.segmented button.selected,.tabs button.selected{background:var(--cream);color:var(--charcoal);border-color:var(--charcoal);box-shadow:var(--btn-shadow)}
+/* Segmented controls: outlined pills. */
+.segmented{background:var(--dew);border-radius:20px;padding:3px}
+.segmented button{border-radius:17px;color:var(--muted);border:1.5px solid transparent}
+.segmented button.selected{background:var(--cream);color:var(--charcoal);border-color:var(--charcoal);box-shadow:var(--btn-shadow)}
 .chip{border:1.5px solid var(--line-strong);background:var(--cream);color:var(--charcoal)}
 .chip:hover{border-color:var(--charcoal);color:var(--charcoal)}
 .chip.on{background:var(--accent-soft);border-color:var(--charcoal);color:var(--cocoa)}
@@ -461,7 +443,6 @@ details.more>summary{color:var(--sienna)}
 .metric.key{background:#fff;border:1.5px solid var(--charcoal);box-shadow:var(--shadow);padding:20px}
 .metric.key strong{font-family:var(--display);font-size:44px;font-weight:600;color:var(--cocoa);letter-spacing:-.02em}
 .bar{background:var(--dew)}.bar span{background:var(--marker)}
-.equation{background:var(--dew);color:var(--cocoa);border-radius:8px}
 .derived{background:var(--dew);border-color:var(--line)}
 .message{background:var(--cream)}
 td.strong{color:var(--sienna)}
@@ -474,16 +455,6 @@ table.numbers tbody tr:nth-child(even)>*{background:#fcf8f4}
 .qd-flow,.qd-flow.thin{stroke:#b9a998}.qd-arrowhead{fill:#b9a998}
 .qd-lane{stroke:#d8ccc0}.qd-server{stroke:var(--charcoal)}.qd-busy{fill:#ffd9c2}
 .qd-server-label{fill:var(--cocoa)}.qd-label{fill:#4a3f36}.qd-small{fill:var(--muted)}
-
-/* How values were generated. */
-.generated{padding:24px;box-shadow:none;background:var(--cream)}
-.generated-list{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:0 0 12px;align-items:baseline}
-.generated-list dt{font-weight:600;color:var(--charcoal);font-size:14px}
-.generated-list dd{margin:0;font-size:14px;color:var(--muted)}
-.generated-list dd.equation{margin:0;color:var(--cocoa)}
-.generated-count{color:var(--cocoa);font-weight:500;margin:4px 0 16px}
-.generated h4{margin:8px 0 4px}
-.generated .poisson-table{max-width:520px}
 
 /* Data colours: orange + cocoa, priorities in a warm ramp. */
 .g-seg.c0{fill:var(--sienna)}.g-seg.c1{fill:#e8762f}
@@ -512,7 +483,6 @@ table.numbers tbody tr:nth-child(even)>*{background:#fcf8f4}
  .process,.results,.card{padding:20px 16px}
  .control{max-width:none}
  .metric.key strong{font-size:34px}
- .generated-list{grid-template-columns:minmax(0,1fr)}
 }
 h1:focus,h1:focus-visible{outline:none}
 .band-controls .stepper{display:inline-flex;width:auto}

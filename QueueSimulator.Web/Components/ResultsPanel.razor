@@ -12,20 +12,12 @@
  @if(m.P0 is {} p0){<MetricCard Label="Empty system P0" Value="@Pct(p0)" Unit="of the time" />}
  @if(m.ProbabilityWait is {} pw){<MetricCard Label="Must wait Pw" Value="@Pct(pw)" Unit="of arrivals" />}
 </div>
-<p class="hint method">Method: @MethodName(Calculation.MethodId)</p>
+@if(Calculation.Stable&&Approximate){<p class="hint method">These answers are estimates. This model has no simple exact answer.</p>}
 </div>
 @code{
  [Parameter,EditorRequired]public CalculationResponse Calculation{get;set;}=default!;[Parameter]public TimeUnit Unit{get;set;}
  private double? Convert(double? seconds)=>seconds is null?null:TimeFormat.FromCanonical(seconds.Value,Unit);
  private static string Pct(double? v)=>v.HasValue?(v.Value*100).ToString("0.##",CultureInfo.InvariantCulture)+"%":"—";
- private static string MethodName(string id)=>id switch
- {
-  "Mm1Exact"=>"M/M/1 formula, Lq = ρ²/(1−ρ)",
-  "Mg1PollaczekKhinchine"=>"Pollaczek–Khinchine formula",
-  "CourseGg1Approximation"=>"G/G/1 approximation",
-  "MmcErlangC"=>"M/M/c formula (Erlang C)",
-  "MgcAllenCunneen"=>"Allen–Cunneen approximation, Lq(M/M/c) · (1 + Cs²)/2",
-  "GgcAllenCunneen"=>"Allen–Cunneen approximation, Lq(M/M/c) · (Ca² + Cs²)/2",
-  _=>id
- };
+ /// <summary>M/M/c and M/G/1 have exact answers; the other models are estimated.</summary>
+ private bool Approximate=>Calculation.MethodId is "CourseGg1Approximation" or "MgcAllenCunneen" or "GgcAllenCunneen";
 }
